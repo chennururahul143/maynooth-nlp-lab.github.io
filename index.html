@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Research Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #0f1117;
+    --ink2:    #3a3f4a;
+    --ink3:    #6b7280;
+    --bg:      #f9f9f9;
+    --surface: #ffffff;
+    --border:  #e5e7eb;
+    --accent:  #1a3a6b;
+    --accent2: #2557a7;
+    --accent-light: #edf2fb;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 15px; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(249,249,249,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 58px;
+  }
+  .nav-logo { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 500; color: var(--ink2); transition: color .15s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    font-size: 13px; font-weight: 600;
+    background: var(--accent); color: #fff;
+    padding: 7px 16px; border-radius: 6px; transition: opacity .15s; white-space: nowrap;
+  }
+  .nav-cta:hover { opacity: .85; }
+
+  /* hamburger */
+  .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: all .2s; }
+  .nav-mobile { display: none; flex-direction: column; background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px 20px; gap: 4px; }
+  .nav-mobile a { font-size: 15px; font-weight: 500; color: var(--ink2); padding: 10px 0; border-bottom: 1px solid var(--border); display: block; }
+  .nav-mobile a:last-child { border-bottom: none; }
+  .nav-mobile.open { display: flex; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 40px; }
+  section { padding: 68px 0; }
+  .divider { border: none; border-top: 1px solid var(--border); }
+
+  /* ── LABELS ── */
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent2); margin-bottom: 8px; }
+  .section-title { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -.4px; margin-bottom: 8px; }
+  .section-sub { font-size: 15px; color: var(--ink2); max-width: 500px; margin-bottom: 36px; }
+
+  /* ── BUTTONS ── */
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: opacity .15s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { opacity: .85; }
+  .btn-outline { border: 1.5px solid var(--accent); color: var(--accent); }
+  .btn-outline:hover { background: var(--accent-light); }
+
+  /* ── HERO ── */
+  .hero { padding: 72px 0 60px; }
+  .hero-inner { display: grid; grid-template-columns: 1fr 360px; gap: 52px; align-items: start; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--accent-light); color: var(--accent2);
+    font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 20px; margin-bottom: 18px;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
+  .hero h1 { font-family: 'Sora', sans-serif; font-size: 40px; font-weight: 700; line-height: 1.14; letter-spacing: -1px; margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; color: var(--accent2); }
+  .hero-desc { font-size: 15px; color: var(--ink2); line-height: 1.75; margin-bottom: 28px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 28px; margin-top: 40px; flex-wrap: wrap; }
+  .stat-n { font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 700; color: var(--accent); letter-spacing: -1px; }
+  .stat-l { font-size: 12px; color: var(--ink3); margin-top: 2px; }
+
+  /* NEWS CARD */
+  .news-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .news-card-header { padding: 13px 18px; border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--ink3); }
+  .news-item { display: flex; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--border); }
+  .news-item:last-child { border-bottom: none; }
+  .news-date { font-size: 11px; font-weight: 600; color: var(--ink3); white-space: nowrap; min-width: 50px; padding-top: 2px; }
+  .news-text { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-right: 5px; text-transform: uppercase; letter-spacing: .3px; }
+  .badge-pub   { background: #e8f5e9; color: #2e7d32; }
+  .badge-talk  { background: #fff3e0; color: #b45309; }
+  .badge-award { background: #fef9c3; color: #92400e; }
+
+  /* ── RESEARCH ── */
+  .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .r-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; transition: box-shadow .2s; }
+  .r-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+  .r-title { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; line-height: 1.35; }
+  .r-desc { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+  .r-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 4px; background: var(--bg); color: var(--ink3); border: 1px solid var(--border); }
+
+  /* ── PEOPLE ── */
+  .people-tabs { display: flex; gap: 6px; margin-bottom: 28px; flex-wrap: wrap; }
+  .p-tab { font-size: 13px; font-weight: 500; padding: 6px 16px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink2); cursor: pointer; transition: all .15s; }
+  .p-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; }
+  .person-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 14px; text-align: center; transition: box-shadow .2s; }
+  .person-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--accent-light); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 17px; color: var(--accent2); }
+  .person-name { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+  .person-role { font-size: 12px; color: var(--ink3); }
+  .person-links { margin-top: 10px; display: flex; gap: 8px; justify-content: center; }
+  .person-link { font-size: 11px; color: var(--accent2); font-weight: 600; }
+
+  /* ── PUBLICATIONS ── */
+  .pub-list { display: flex; flex-direction: column; gap: 14px; }
+  .pub-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; transition: box-shadow .2s; }
+  .pub-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .pub-venue { font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--accent2); margin-bottom: 5px; }
+  .pub-title { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+  .pub-authors { font-size: 13px; color: var(--ink3); margin-bottom: 10px; }
+  .pub-authors strong { color: var(--ink2); font-weight: 600; }
+  .pub-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pub-link { font-size: 12px; font-weight: 600; color: var(--accent2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: background .15s; }
+  .pub-link:hover { background: var(--accent-light); }
+  .pub-year { font-size: 13px; font-weight: 700; color: var(--ink3); white-space: nowrap; padding-top: 2px; }
+  .pub-cta { text-align: center; margin-top: 28px; }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .contact-info p { color: var(--ink2); font-size: 15px; line-height: 1.75; margin-bottom: 24px; }
+  .contact-detail { margin-bottom: 16px; }
+  .c-label { font-size: 12px; font-weight: 600; color: var(--ink3); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 3px; }
+  .c-value { font-size: 14px; color: var(--ink); line-height: 1.5; }
+  .c-value a { color: var(--accent2); font-weight: 500; }
+  .contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px; }
+  .form-title { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 20px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 13px; font-weight: 500; color: var(--ink2); margin-bottom: 6px; }
+  .form-input {
+    width: 100%; padding: 9px 13px;
+    border: 1px solid var(--border); border-radius: 6px;
+    font-size: 14px; font-family: 'Inter', sans-serif;
+    background: var(--bg); color: var(--ink); outline: none; transition: border .15s;
+  }
+  .form-input:focus { border-color: var(--accent2); }
+  textarea.form-input { resize: vertical; min-height: 96px; }
+  .form-submit {
+    width: 100%; padding: 11px; background: var(--accent); color: #fff;
+    border: none; border-radius: 6px; font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity .15s;
+  }
+  .form-submit:hover { opacity: .85; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--ink); color: #9ca3af; padding: 36px 40px; text-align: center; font-size: 13px; }
+  .footer-logo { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 17px; color: #fff; margin-bottom: 8px; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    section { padding: 52px 0; }
+
+    /* nav */
+    nav { padding: 0 20px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-toggle { display: flex; }
+
+    /* hero */
+    .hero { padding: 48px 0 40px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+    .hero h1 { font-size: 30px; }
+    .hero-stats { gap: 20px; }
+    .stat-n { font-size: 22px; }
+
+    /* research */
+    .research-grid { grid-template-columns: 1fr; }
+
+    /* people */
+    .tab-panel.active { grid-template-columns: repeat(2, 1fr); }
+
+    /* publications */
+    .pub-card { grid-template-columns: 1fr; }
+    .pub-year { display: none; }
+
+    /* contact */
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+
+    /* section titles */
+    .section-title { font-size: 24px; }
+
+    footer { padding: 28px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 26px; }
+    .tab-panel.active { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+    .btn { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Research Lab</div>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#people">People</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+  <button class="nav-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="#research" onclick="closeMenu()">Research</a>
+  <a href="#people" onclick="closeMenu()">People</a>
+  <a href="#publications" onclick="closeMenu()">Publications</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">University Research Lab</div>
+        <h1>Advancing <em>intelligent systems</em> for real-world impact</h1>
+        <p class="hero-desc">We investigate foundational and applied problems at the intersection of machine learning, data science, and human-centred computing — building tools that are robust, interpretable, and trustworthy.</p>
+        <div class="hero-btns">
+          <a href="#publications" class="btn btn-primary">View Publications</a>
+          <a href="#people" class="btn btn-outline">Meet the Team</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-n">40+</div><div class="stat-l">Publications</div></div>
+          <div><div class="stat-n">12</div><div class="stat-l">Team Members</div></div>
+          <div><div class="stat-n">8</div><div class="stat-l">Active Projects</div></div>
+          <div><div class="stat-n">5</div><div class="stat-l">Years Active</div></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-header">Latest News</div>
+        <div class="news-item">
+          <div class="news-date">Jun 2025</div>
+          <div class="news-text"><span class="badge badge-pub">Paper</span>Accepted at NeurIPS 2025 — "Efficient Uncertainty Quantification in Deep Learning"</div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">May 2025</div>
+          <div class="news-text"><span class="badge badge-award">Award</span>Best Paper Honorable Mention at ICML 2025</div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">Apr 2025</div>
+          <div class="news-text"><span class="badge badge-talk">Talk</span>Prof. [Name] keynote at EuroML Summit, Amsterdam</div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">Mar 2025</div>
+          <div class="news-text"><span class="badge badge-pub">Paper</span>New preprint — "Causal Alignment in Language Models"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="eyebrow">What We Do</div>
+    <div class="section-title">Research Areas</div>
+    <p class="section-sub">Our work spans multiple interconnected themes, united by rigorous methodology and societal relevance.</p>
+    <div class="research-grid">
+      <div class="r-card">
+        <div class="r-title">Machine Learning & Uncertainty</div>
+        <p class="r-desc">Probabilistic approaches, calibration, and robust generalisation under distribution shift.</p>
+        <div class="r-tags"><span class="tag">Bayesian ML</span><span class="tag">Calibration</span><span class="tag">OOD Detection</span></div>
+      </div>
+      <div class="r-card">
+        <div class="r-title">Explainability & Interpretability</div>
+        <p class="r-desc">Making complex AI decisions transparent and accessible to both experts and end users.</p>
+        <div class="r-tags"><span class="tag">XAI</span><span class="tag">SHAP</span><span class="tag">Mechanistic Interp.</span></div>
+      </div>
+      <div class="r-card">
+        <div class="r-title">Natural Language Processing</div>
+        <p class="r-desc">Language models in low-resource settings, factual grounding, and multilingual understanding.</p>
+        <div class="r-tags"><span class="tag">LLMs</span><span class="tag">Multilinguality</span><span class="tag">RAG</span></div>
+      </div>
+      <div class="r-card">
+        <div class="r-title">Software & AI Systems</div>
+        <p class="r-desc">Rigorous software processes, testing, and quality assurance for safety-critical AI deployments.</p>
+        <div class="r-tags"><span class="tag">Formal Methods</span><span class="tag">Testing</span><span class="tag">Verification</span></div>
+      </div>
+      <div class="r-card">
+        <div class="r-title">Computer Vision</div>
+        <p class="r-desc">From medical imaging to scene understanding — robust, fair, and data-efficient visual learning.</p>
+        <div class="r-tags"><span class="tag">Self-supervised</span><span class="tag">Medical AI</span><span class="tag">Detection</span></div>
+      </div>
+      <div class="r-card">
+        <div class="r-title">Human-Centred AI</div>
+        <p class="r-desc">Designing AI systems that augment human judgment — studying trust, fairness, and accountability.</p>
+        <div class="r-tags"><span class="tag">HAI</span><span class="tag">Trust</span><span class="tag">Fairness</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PEOPLE -->
+<section id="people">
+  <div class="container">
+    <div class="eyebrow">The Team</div>
+    <div class="section-title">Our People</div>
+    <p class="section-sub">Faculty, PhD students, postdoctoral fellows, and visiting scholars.</p>
+    <div class="people-tabs">
+      <button class="p-tab active" onclick="showTab('faculty', this)">Faculty</button>
+      <button class="p-tab" onclick="showTab('phd', this)">PhD Students</button>
+      <button class="p-tab" onclick="showTab('postdoc', this)">Postdocs</button>
+      <button class="p-tab" onclick="showTab('alumni', this)">Alumni</button>
+    </div>
+
+    <div id="tab-faculty" class="tab-panel active">
+      <div class="person-card">
+        <div class="avatar">PI</div>
+        <div class="person-name">Prof. [Full Name]</div>
+        <div class="person-role">Principal Investigator</div>
+        <div class="person-links"><a href="#" class="person-link">Website</a><a href="#" class="person-link">Scholar</a></div>
+      </div>
+      <div class="person-card">
+        <div class="avatar">RF</div>
+        <div class="person-name">Dr. [Name]</div>
+        <div class="person-role">Research Fellow</div>
+        <div class="person-links"><a href="#" class="person-link">Website</a></div>
+      </div>
+    </div>
+
+    <div id="tab-phd" class="tab-panel">
+      <div class="person-card">
+        <div class="avatar">S1</div>
+        <div class="person-name">[Student Name]</div>
+        <div class="person-role">PhD Candidate · Year 3</div>
+        <div class="person-links"><a href="#" class="person-link">Profile</a></div>
+      </div>
+      <div class="person-card">
+        <div class="avatar">S2</div>
+        <div class="person-name">[Student Name]</div>
+        <div class="person-role">PhD Candidate · Year 2</div>
+        <div class="person-links"><a href="#" class="person-link">Profile</a></div>
+      </div>
+      <div class="person-card">
+        <div class="avatar">S3</div>
+        <div class="person-name">[Student Name]</div>
+        <div class="person-role">PhD Candidate · Year 1</div>
+        <div class="person-links"><a href="#" class="person-link">Profile</a></div>
+      </div>
+    </div>
+
+    <div id="tab-postdoc" class="tab-panel">
+      <div class="person-card">
+        <div class="avatar">PD</div>
+        <div class="person-name">Dr. [Name]</div>
+        <div class="person-role">Postdoctoral Researcher</div>
+        <div class="person-links"><a href="#" class="person-link">Scholar</a></div>
+      </div>
+    </div>
+
+    <div id="tab-alumni" class="tab-panel">
+      <div class="person-card">
+        <div class="avatar">AL</div>
+        <div class="person-name">[Alumni Name]</div>
+        <div class="person-role">PhD 2023 · Now at Google</div>
+        <div class="person-links"><a href="#" class="person-link">LinkedIn</a></div>
+      </div>
+      <div class="person-card">
+        <div class="avatar">AL</div>
+        <div class="person-name">[Alumni Name]</div>
+        <div class="person-role">PhD 2022 · Now at Meta AI</div>
+        <div class="person-links"><a href="#" class="person-link">LinkedIn</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <div class="eyebrow">Our Work</div>
+    <div class="section-title">Publications</div>
+    <p class="section-sub">Selected recent publications. For the full list, see Google Scholar.</p>
+    <div class="pub-list">
+      <div class="pub-card">
+        <div>
+          <div class="pub-venue">NeurIPS 2025</div>
+          <div class="pub-title">Efficient Uncertainty Quantification in Deep Neural Networks via Stochastic Weight Averaging</div>
+          <div class="pub-authors"><strong>[Author A]</strong>, [Author B], [Author C]</div>
+          <div class="pub-links">
+            <a href="#" class="pub-link">PDF</a>
+            <a href="#" class="pub-link">Code</a>
+            <a href="#" class="pub-link">arXiv</a>
+          </div>
+        </div>
+        <div class="pub-year">2025</div>
+      </div>
+      <div class="pub-card">
+        <div>
+          <div class="pub-venue">ICML 2025 · Best Paper Honorable Mention</div>
+          <div class="pub-title">Causal Alignment in Large Language Models: Beyond Surface Correlation</div>
+          <div class="pub-authors">[Author B], <strong>[Author A]</strong>, [Author D]</div>
+          <div class="pub-links">
+            <a href="#" class="pub-link">PDF</a>
+            <a href="#" class="pub-link">Slides</a>
+          </div>
+        </div>
+        <div class="pub-year">2025</div>
+      </div>
+      <div class="pub-card">
+        <div>
+          <div class="pub-venue">ICLR 2024</div>
+          <div class="pub-title">Low-Resource Multilingual Adaptation with Cross-Lingual Consistency Regularisation</div>
+          <div class="pub-authors">[Author C], [Author E], <strong>[Author A]</strong></div>
+          <div class="pub-links">
+            <a href="#" class="pub-link">PDF</a>
+            <a href="#" class="pub-link">Code</a>
+          </div>
+        </div>
+        <div class="pub-year">2024</div>
+      </div>
+      <div class="pub-card">
+        <div>
+          <div class="pub-venue">EMNLP 2024</div>
+          <div class="pub-title">Fact-Grounded Generation in Retrieval Augmented Language Models</div>
+          <div class="pub-authors">[Author F], [Author B], [Author G]</div>
+          <div class="pub-links">
+            <a href="#" class="pub-link">PDF</a>
+            <a href="#" class="pub-link">Dataset</a>
+          </div>
+        </div>
+        <div class="pub-year">2024</div>
+      </div>
+    </div>
+    <div class="pub-cta">
+      <a href="#" class="btn btn-outline">View All on Google Scholar</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow">Reach Out</div>
+    <div class="section-title">Contact & Location</div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>We welcome enquiries from prospective PhD students, postdoctoral researchers, and potential collaborators in industry and academia.</p>
+        <div class="contact-detail">
+          <div class="c-label">Address</div>
+          <div class="c-value">[Building Name], [University Name]<br />[City], [Country]</div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-label">Email</div>
+          <div class="c-value">lab@university.ie</div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-label">GitHub</div>
+          <div class="c-value">github.com/your-lab</div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-label">Open Positions</div>
+          <div class="c-value">2 PhD positions available — <a href="#">see details</a></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">Send a Message</div>
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" placeholder="Jane Smith" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="jane@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input class="form-input" type="text" placeholder="PhD enquiry / Collaboration / Other" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" placeholder="Tell us about your research interest..."></textarea>
+        </div>
+        <button class="form-submit">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Research Lab</div>
+  <p>© 2025 [Lab Name] · [University Name] · All rights reserved</p>
+</footer>
+
+<script>
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.p-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleMenu() {
+    document.getElementById('nav-mobile').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('nav-mobile').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
